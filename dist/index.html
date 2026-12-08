@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b3d" />
+    <meta name="description" content="打开摄像头，用手指数量逐级装饰一棵像素风圣诞树。" />
+    <title>手势圣诞树</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="scene" aria-label="手势圣诞树互动场景">
+      <div class="sky-glow"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <section class="intro">
+        <p class="eyebrow">GESTURE CHRISTMAS</p>
+        <h1 class="festive-title" aria-label="伸出手，点亮一棵树"><span class="title-row" aria-hidden="true"><span class="snow-letter">伸</span><span class="snow-letter">出</span><span class="snow-letter">手</span>，</span><span class="title-row" aria-hidden="true"><span class="snow-letter">点</span><span class="snow-letter">亮</span><span class="snow-letter snow-low">一</span><span class="snow-letter">棵</span><span class="snow-letter">树</span></span>
+          <svg class="title-garland" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-8 15C55 70 124 12 191 30S332 84 410 42M-10 94C60 153 135 88 208 110S346 170 410 133" fill="none" stroke="#183d36" stroke-width="3" />
+            <g class="title-bulbs"><ellipse cx="18" cy="35" rx="4" ry="6"/><ellipse cx="65" cy="42" rx="4" ry="6"/><ellipse cx="114" cy="33" rx="4" ry="6"/><ellipse cx="164" cy="30" rx="4" ry="6"/><ellipse cx="213" cy="44" rx="4" ry="6"/><ellipse cx="266" cy="59" rx="4" ry="6"/><ellipse cx="320" cy="65" rx="4" ry="6"/><ellipse cx="374" cy="58" rx="4" ry="6"/><ellipse cx="24" cy="118" rx="4" ry="6"/><ellipse cx="78" cy="123" rx="4" ry="6"/><ellipse cx="132" cy="114" rx="4" ry="6"/><ellipse cx="185" cy="113" rx="4" ry="6"/><ellipse cx="238" cy="128" rx="4" ry="6"/><ellipse cx="293" cy="146" rx="4" ry="6"/><ellipse cx="349" cy="151" rx="4" ry="6"/><ellipse cx="390" cy="146" rx="4" ry="6"/></g>
+          </svg>
+        </h1>
+        <div class="poetry-corner" role="status" aria-live="polite" aria-atomic="true">
+          <svg class="verse-river" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 72 Q90 15 195 52 T420 24"/><path class="river-stars" d="M-20 72 Q90 15 195 52 T420 24"/></svg>
+          <p id="poetryLine"></p><p id="poetrySource"></p>
+        </div>
+      </section>
+
+      <section class="tree-zone" aria-label="圣诞树装饰进度">
+        <div class="tree-halo"></div>
+        <svg class="tree" viewBox="0 0 520 650" role="img" aria-label="正在被装饰的圣诞树">
+          <defs>
+            <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="7" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <linearGradient id="pine" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#2e8d65" /><stop offset="1" stop-color="#0c4f45" />
+            </linearGradient>
+          </defs>
+          <g class="tree-base">
+            <rect x="226" y="530" width="68" height="82" rx="8" fill="#704429" />
+            <path d="M260 70 128 280h73L74 458h112L116 560h288l-70-102h112L319 280h73Z" fill="url(#pine)" stroke="#083b38" stroke-width="10" stroke-linejoin="round" />
+            <path d="M261 86 144 277h68L99 445h105L145 541h31l78-130-56 7 89-151-63 9Z" fill="#47a878" opacity=".5" />
+            <g class="snow-caps" fill="#e9f7ff">
+              <path d="m260 71-39 62 22-7 17 14 18-14 25 8Z" />
+              <path d="m199 279-71 1 25-39 33 12 28-12 35 16 38-14 37 15 31-13 37 35-73 1-22-15-31 17-32-17Z" />
+              <path d="m186 457-112 1 28-39 42 15 38-16 43 19 41-17 42 17 39-18 38 16 43-13 28 36-112-1-40-17-43 20-44-20-40 18Z" />
+            </g>
+          </g>
+
+          <g class="decor decor-1 lights" filter="url(#glow)">
+            <path d="M205 211c90 17 127 52 159 86M154 349c120 8 200 49 247 92M127 477c122 8 217 42 262 79" fill="none" stroke="#f3d37c" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 15" />
+            <g fill="#ffd468"><circle cx="236" cy="224" r="7"/><circle cx="290" cy="245" r="7"/><circle cx="337" cy="276" r="7"/><circle cx="193" cy="356" r="7"/><circle cx="259" cy="374" r="7"/><circle cx="330" cy="401" r="7"/><circle cx="378" cy="431" r="7"/><circle cx="176" cy="486" r="7"/><circle cx="252" cy="503" r="7"/><circle cx="329" cy="526" r="7"/><circle cx="375" cy="550" r="7"/></g>
+          </g>
+          <g class="decor decor-2 baubles" stroke="#fff4" stroke-width="3">
+            <circle cx="224" cy="304" r="14" fill="#e8505b"/><circle cx="314" cy="330" r="13" fill="#f2b84b"/><circle cx="166" cy="405" r="14" fill="#ee6f57"/><circle cx="266" cy="427" r="15" fill="#d95b86"/><circle cx="354" cy="473" r="15" fill="#55b7d3"/><circle cx="214" cy="525" r="14" fill="#f0b84c"/>
+          </g>
+          <g class="decor decor-3 candy" stroke-linecap="round">
+            <path d="M292 289v42m0-42c0-19 28-19 28 0" fill="none" stroke="#fff" stroke-width="12"/><path d="M292 289v42m0-42c0-19 28-19 28 0" fill="none" stroke="#dd4e59" stroke-width="5" stroke-dasharray="7 9"/>
+            <path d="M216 452v43m0-43c0-19 28-19 28 0" fill="none" stroke="#fff" stroke-width="12"/><path d="M216 452v43m0-43c0-19 28-19 28 0" fill="none" stroke="#dd4e59" stroke-width="5" stroke-dasharray="7 9"/>
+            <path d="m333 380 9 22 23 2-18 15 6 23-20-12-20 12 6-23-18-15 23-2Z" fill="#f9d66e"/>
+          </g>
+          <g class="decor decor-4 ribbons">
+            <path d="M190 323c49 31 107 36 155 16M143 443c89 44 184 45 249 9M151 535c88 27 163 25 224 3" fill="none" stroke="#e9edf5" stroke-width="15" stroke-linecap="round" opacity=".95"/>
+            <path d="M190 323c49 31 107 36 155 16M143 443c89 44 184 45 249 9M151 535c88 27 163 25 224 3" fill="none" stroke="#a8c9e3" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <g class="decor decor-5 topper" filter="url(#glow)">
+            <path d="m260 23 15 31 35 5-25 24 6 35-31-17-31 17 6-35-25-24 35-5Z" fill="#ffd85e" stroke="#fff3b4" stroke-width="6" stroke-linejoin="round" />
+          </g>
+          <g class="presents">
+            <rect x="114" y="561" width="78" height="58" rx="6" fill="#e55e61"/><path d="M151 561v58M114 587h78" stroke="#f5d56a" stroke-width="10"/>
+            <rect x="330" y="574" width="84" height="52" rx="6" fill="#4ea48a"/><path d="M372 574v52M330 599h84" stroke="#f2eee0" stroke-width="9"/>
+          </g>
+        </svg>
+      </section>
+
+      <aside class="camera-card">
+        <header>
+          <div><span class="status-dot"></span><span id="cameraStatus">摄像头未开启</span></div>
+          <button id="cameraButton" type="button">打开摄像头</button>
+        </header>
+        <div class="video-shell">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="handCanvas"></canvas>
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <span class="hand-icon">✋</span>
+            <p>允许摄像头权限后<br />把一只手放进画面</p>
+          </div>
+          <div class="gesture-badge"><strong id="fingerCount">—</strong><span>根手指</span></div>
+        </div>
+        <div class="hold-meter" aria-hidden="true"><i id="holdProgress"></i></div>
+        <p class="camera-tip" id="gestureHint">提示：保持手势约半秒，避免误触发。</p>
+      </aside>
+
+      <nav class="manual-controls" aria-label="手动选择装饰阶段">
+        <span>没有摄像头？点这里体验</span>
+        <div id="stageButtons"></div>
+      </nav>
+      <svg class="snow-ground" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="driftBack" x2="0" y2="1"><stop stop-color="#a5ced8"/><stop offset="1" stop-color="#344d72"/></linearGradient>
+          <linearGradient id="driftMiddle" x2="0" y2="1"><stop stop-color="#d9eaf2"/><stop offset=".45" stop-color="#9ebcd3"/><stop offset="1" stop-color="#526c98"/></linearGradient>
+          <linearGradient id="driftFront" x2="0" y2="1"><stop stop-color="#e3f2f5"/><stop offset=".35" stop-color="#b5cde0"/><stop offset="1" stop-color="#6f89af"/></linearGradient>
+        </defs>
+        <path d="M0 91C160 14 249 151 424 100S690 35 851 92 1092 115 1220 65 1360 58 1440 93V320H0Z" fill="url(#driftBack)"/>
+        <path d="M0 172C175 135 241 57 415 99S654 191 822 135 1096 104 1203 148 1364 141 1440 115V320H0Z" fill="url(#driftMiddle)"/>
+        <path d="M0 172C175 135 241 57 415 99S654 191 822 135 1096 104 1203 148 1364 141 1440 115" fill="none" stroke="#efffff" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M0 225C157 143 269 169 409 222S678 265 819 209 1065 152 1216 205 1375 245 1440 211V320H0Z" fill="url(#driftFront)"/>
+        <path d="M63 232Q199 182 315 209M912 212Q1053 171 1175 211" fill="none" stroke="#f2ffff" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+      </svg>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
